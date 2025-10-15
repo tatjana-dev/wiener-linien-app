@@ -1,0 +1,7 @@
+{
+  "name": "wiener_linien_app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
