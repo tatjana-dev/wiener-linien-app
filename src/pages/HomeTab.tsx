@@ -10,10 +10,8 @@ The list should be sortable by name or position
 import {
     IonContent,
     IonHeader,
-    IonItem,
     IonLabel,
     IonPage,
-    IonText,
     IonTitle,
     IonToggle,
     IonToolbar
@@ -40,11 +38,6 @@ const HomeTab: React.FC = () => {
 
     console.log("Stations aus useStations:", stations.length, stations.slice(0, 5));
 
-    /*
-        console.log("Sorted is:", sorted);
-        console.log("Station list:", sortedStations.map(s => s.name));
-
-     */
 
     return (
         <IonPage>

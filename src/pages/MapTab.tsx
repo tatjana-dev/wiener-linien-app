@@ -21,7 +21,8 @@ import type { Map as LeafletMap } from 'leaflet';
 import { Circle } from 'react-leaflet';
 
 
-// 🧩 Marker-Fix für Leaflet in React/Ionic
+
+//Marker-Fix für Leaflet in React/Ionic
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
     iconRetinaUrl: markerIcon2x,
@@ -98,7 +99,7 @@ const MapTab: React.FC = () => {
                                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                             />
 
-                            {validStations.slice(0, 500).map((s) => (
+                            {validStations.map((s) => (
                                 <Marker
                                     key={s.id}
                                     position={[Number(s.latitude), Number(s.longitude)]}

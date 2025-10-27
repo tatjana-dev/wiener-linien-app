@@ -11,7 +11,7 @@ import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-// 🧩 Fix für fehlende Marker-Icons (vor React-Imports!)
+// Fix für fehlende Marker-Icons (vor React-Imports!)
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 
 L.Icon.Default.mergeOptions({
@@ -26,7 +26,7 @@ import 'leaflet/dist/leaflet.css';
 import packageJson from '../../package.json';
 import {Marker, Popup, TileLayer, useMap} from 'react-leaflet'
 import { MapContainer } from 'react-leaflet'
-import {useEffect, useRef} from "react";
+import { useRef} from "react";
 
 const ProfileTab: React.FC = () => {
 
