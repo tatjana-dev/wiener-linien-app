@@ -6,11 +6,9 @@ let _storage: Storage | null = null;
 
 const getStorage = async (): Promise<Storage> => {
     if (_storage) {
-        console.log("📦 getStorage(): Reuse existing instance");
         return _storage;
     }
 
-    console.log("📦 getStorage(): Creating new storage instance...");
     const storage = new Storage({
         name: "wiener_linien_db",
         driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage],

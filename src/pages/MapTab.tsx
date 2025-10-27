@@ -20,8 +20,6 @@ import { Geolocation } from '@capacitor/geolocation';
 import type { Map as LeafletMap } from 'leaflet';
 import { Circle } from 'react-leaflet';
 
-
-
 //Marker-Fix für Leaflet in React/Ionic
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -29,8 +27,6 @@ L.Icon.Default.mergeOptions({
     iconUrl: markerIcon,
     shadowUrl: markerShadow,
 });
-
-
 
 const DEFAULT_CENTER: [number, number] = [48.2082, 16.3738];
 
@@ -44,7 +40,6 @@ const MapTab: React.FC = () => {
         setViewActive(true); // wichtig für Ionic Tabs
     });
 
-
     const getUserLocation = async () => {
 
         try {
@@ -53,8 +48,6 @@ const MapTab: React.FC = () => {
             const lng = currentPosition.coords.longitude;
 
             setUserLocation([lat, lng]);
-
-            console.log("Current Position:", lat, lng);
 
             if (mapRef.current){
                 mapRef.current.setView([lat, lng], 16);

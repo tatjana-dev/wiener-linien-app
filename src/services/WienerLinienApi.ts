@@ -30,11 +30,7 @@ export const fetchStationsFromApi = async () => {
             responseText = response.data
         }
 
-
-
-        console.log("responseText:", responseText.slice(0, 200));
-
-        // CSV → Array of Objects
+        // CSV → Array of Objects - Manuelles Parsen
         const lines = responseText.trim().split("\n");
         const headers = lines[0].split(";");
 
@@ -45,7 +41,6 @@ export const fetchStationsFromApi = async () => {
             return object as unknown as HaltestelleDto;
         });
 
-        console.log("Parsed data:", dtos.slice(0, 30));
         return dtos;
     } catch (error) {
         console.error("Fehler beim Laden der Stationen:", error);

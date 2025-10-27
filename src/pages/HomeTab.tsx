@@ -1,11 +1,3 @@
-/* HOME TAB
-The Home Tab should display the Wiener Linien stations in a list
-Use the .csv file from https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-haltepunkte.csv
-Do not copy it to the IDE
-Save the data to the device and load it when starting the application
-During startup fetch the stations and replace the data
-The list should be sortable by name or position
- */
 
 import {
     IonContent,
@@ -35,9 +27,6 @@ const HomeTab: React.FC = () => {
             return aName.localeCompare(bName);
         });
     }
-
-    console.log("Stations aus useStations:", stations.length, stations.slice(0, 5));
-
 
     return (
         <IonPage>

@@ -17,54 +17,40 @@ export const StationsProvider: React.FC<{ children: React.ReactNode }> = ({child
     const [isLoading, setIsLoading] = useState(true);
 
     const reloadStations = async () => {
-        console.log("🔁 reloadStations() gestartet");
+
         try {
             const dtos = await fetchStationsFromApi();
-            console.log("🌐 API erfolgreich, Anzahl DTOs:", dtos.length);
             const models = mapDtosToModels(dtos);
-            console.log("🗺️ Mapping erfolgreich, Anzahl Modelle:", models.length);
             setStations(models);
             await saveStations(models);
-            console.log("💾 Stationen gespeichert");
         } catch (error) {
             console.error("Fehler beim Aktualisieren der Stationen:", error);
         }
     }
 
     const init = async () => {
-        console.log("🟢 init() gestartet");
         try {
-            console.log("⏳ Warte auf Capacitor Storage...");
             await new Promise(r => setTimeout(r, 1000));
-            console.log("📦 Lese gespeicherte Stationen...");
             const storedStations = await loadStations();
-            console.log("📦 loadStations() erfolgreich, Anzahl:", storedStations.length);
 
             if (storedStations.length > 0) {
-                console.log("✅ Lade gespeicherte Stationen ins State");
                 setStations(storedStations);
             }else {
                 console.log("Keine bereits gespeicherten Stationen gefunden")
             }
             await reloadStations();
-            console.log("✅ reloadStations() abgeschlossen");
         } catch (error) {
             console.error("Fehler beim Initialisieren:", error);
         } finally {
             setIsLoading(false);
-            console.log("🏁 init() fertig");
         }
     }
 
     useEffect(() => {
-        console.log("🚀 useEffect() -> init()");
         init();
     }, []);
 
-    console.log("🧩 RENDER StationsProvider:", {
-        stationsCount: stations.length,
-        isLoading,
-    });
+
     return (
         <StationContext.Provider value={{stations, isLoading, reloadStations}}>
             {children}
