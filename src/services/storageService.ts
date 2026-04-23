@@ -3,7 +3,6 @@ import { Haltestelle } from '../model/Haltestelle';
 
 let _storage: Storage | null = null;
 
-
 const getStorage = async (): Promise<Storage> => {
     if (_storage) {
         return _storage;
@@ -16,9 +15,8 @@ const getStorage = async (): Promise<Storage> => {
     try{
         await storage.create();
         const driver = await storage.driver;
-        console.log("🚀 Aktiver Storage-Treiber:", driver);
     }catch(error){
-        console.error("❌ Fehler beim Storage.create():", error);
+        console.error("Fehler beim Storage.create():", error);
         throw error;
     }
 

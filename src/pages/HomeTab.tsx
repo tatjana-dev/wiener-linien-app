@@ -1,4 +1,3 @@
-
 import {
     IonContent,
     IonHeader,
@@ -12,7 +11,6 @@ import './HomeTab.css';
 import {useStations} from "../context/StationsProvider";
 import StationsList from "../components/StationsList";
 import {useState} from "react";
-
 
 const HomeTab: React.FC = () => {
     const {stations, isLoading} = useStations();

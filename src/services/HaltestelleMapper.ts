@@ -1,7 +1,6 @@
 import {HaltestelleDto} from "../dto/HaltestelleDto";
 import {Haltestelle} from "../model/Haltestelle";
 
-
 export const mapDtoToModel = (dto: HaltestelleDto): Haltestelle => ({
     id: parseInt(dto.StopID),
     diva: parseInt(dto.DIVA),

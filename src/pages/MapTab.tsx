@@ -8,7 +8,7 @@ import {
     useIonViewDidEnter,
 } from '@ionic/react';
 import './MapTab.css';
-import { useStations } from '../context/StationsProvider';
+import {useStations} from '../context/StationsProvider';
 import {MapContainer, Marker, Popup, TileLayer} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -16,9 +16,9 @@ import {useRef, useState} from 'react';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-import { Geolocation } from '@capacitor/geolocation';
-import type { Map as LeafletMap } from 'leaflet';
-import { Circle } from 'react-leaflet';
+import {Geolocation} from '@capacitor/geolocation';
+import type {Map as LeafletMap} from 'leaflet';
+import {Circle} from 'react-leaflet';
 
 //Marker-Fix für Leaflet in React/Ionic
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -31,7 +31,7 @@ L.Icon.Default.mergeOptions({
 const DEFAULT_CENTER: [number, number] = [48.2082, 16.3738];
 
 const MapTab: React.FC = () => {
-    const { stations, isLoading } = useStations();
+    const {stations, isLoading} = useStations();
     const [viewActive, setViewActive] = useState(false);
     const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
     const mapRef = useRef<LeafletMap | null>(null);
@@ -49,15 +49,13 @@ const MapTab: React.FC = () => {
 
             setUserLocation([lat, lng]);
 
-            if (mapRef.current){
+            if (mapRef.current) {
                 mapRef.current.setView([lat, lng], 16);
             }
-        }catch (error){
+        } catch (error) {
             console.log("Standort konnte nicht ermittelt werden", error);
         }
     };
-
-
 
     const validStations = stations.filter(
         (s) => !isNaN(Number(s.latitude)) && !isNaN(Number(s.longitude))
@@ -74,12 +72,12 @@ const MapTab: React.FC = () => {
                 {!viewActive || isLoading ? (
                     <p className="ion-padding">Lade Haltestellen...</p>
                 ) : (
-                    <div style={{ height: '90%', width: '100%' }}>
+                    <div style={{height: '90%', width: '100%'}}>
                         <MapContainer
                             center={DEFAULT_CENTER}
                             zoom={13}
                             scrollWheelZoom={false}
-                            style={{ height: '100%', width: '100%' }}
+                            style={{height: '100%', width: '100%'}}
                             ref={(mapInstance) => {
                                 mapRef.current = mapInstance;
                             }}
@@ -99,7 +97,7 @@ const MapTab: React.FC = () => {
                                 >
                                     <Popup>
                                         <strong>Haltestelle</strong>
-                                        <br />
+                                        <br/>
                                         {s.name}
                                     </Popup>
                                 </Marker>

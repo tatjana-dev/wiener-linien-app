@@ -46,6 +46,4 @@ export const fetchStationsFromApi = async () => {
         console.error("Fehler beim Laden der Stationen:", error);
         return [];
     }
-
-
 };

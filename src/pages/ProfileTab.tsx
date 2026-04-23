@@ -3,8 +3,7 @@ Fill the Profile tab with information about the app and the developer
 Version from package.json
 Read the package.json and do not copy the content
 Information about the developer (can be fake data)
-Name, address
-Address should be shown on a map on the profile tab
+Name, address should be shown on a map on the profile tab
  */
 import L from "leaflet";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
